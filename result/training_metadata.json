@@ -1,0 +1,113 @@
+{
+  "best_model": "LightGBM",
+  "confidence_threshold": 0.7,
+  "feature_columns": [
+    "statuses_count",
+    "followers_count",
+    "friends_count",
+    "favourites_count",
+    "listed_count",
+    "default_profile",
+    "default_profile_image",
+    "geo_enabled",
+    "profile_use_background_image",
+    "profile_background_tile",
+    "protected",
+    "verified",
+    "has_url",
+    "has_description",
+    "has_location",
+    "name_length",
+    "screen_name_length",
+    "description_length",
+    "followers_friends_ratio",
+    "friends_followers_ratio",
+    "favourites_statuses_ratio",
+    "listed_followers_ratio"
+  ],
+  "test_size": 0.2,
+  "n_train": 5460,
+  "n_test": 1365,
+  "comparison": [
+    {
+      "accuracy": 0.9912087912087912,
+      "precision": 0.991044776119403,
+      "recall": 0.991044776119403,
+      "f1": 0.991044776119403,
+      "roc_auc": 0.9994008375389242,
+      "confident_coverage": 0.9978021978021978,
+      "confident_accuracy": 0.9919236417033774,
+      "model": "LightGBM"
+    },
+    {
+      "accuracy": 0.9897435897435898,
+      "precision": 0.9895522388059701,
+      "recall": 0.9895522388059701,
+      "f1": 0.9895522388059701,
+      "roc_auc": 0.9993127885751101,
+      "confident_coverage": 0.9912087912087912,
+      "confident_accuracy": 0.9926090169992609,
+      "model": "Gradient Boosting"
+    },
+    {
+      "accuracy": 0.9897435897435898,
+      "precision": 0.9895522388059701,
+      "recall": 0.9895522388059701,
+      "f1": 0.9895522388059701,
+      "roc_auc": 0.9993514442177601,
+      "confident_coverage": 0.9948717948717949,
+      "confident_accuracy": 0.9926362297496318,
+      "model": "XGBoost"
+    },
+    {
+      "accuracy": 0.9882783882783883,
+      "precision": 0.9880597014925373,
+      "recall": 0.9880597014925373,
+      "f1": 0.9880597014925373,
+      "roc_auc": 0.9986642327928702,
+      "confident_coverage": 0.9875457875457876,
+      "confident_accuracy": 0.9933234421364985,
+      "model": "Random Forest"
+    },
+    {
+      "accuracy": 0.9816849816849816,
+      "precision": 0.9820627802690582,
+      "recall": 0.9805970149253731,
+      "f1": 0.9813293502613891,
+      "roc_auc": 0.9981531192956083,
+      "confident_coverage": 0.9787545787545787,
+      "confident_accuracy": 0.9925149700598802,
+      "model": "Logistic Regression"
+    },
+    {
+      "accuracy": 0.9750915750915751,
+      "precision": 0.9760479041916168,
+      "recall": 0.9731343283582089,
+      "f1": 0.9745889387144993,
+      "roc_auc": 0.9977665628691077,
+      "confident_coverage": 0.9809523809523809,
+      "confident_accuracy": 0.9843166542195668,
+      "model": "SVM (RBF)"
+    },
+    {
+      "accuracy": 0.9472527472527472,
+      "precision": 0.9436201780415431,
+      "recall": 0.9492537313432836,
+      "f1": 0.9464285714285714,
+      "roc_auc": 0.9817545366691721,
+      "confident_coverage": 0.9560439560439561,
+      "confident_accuracy": 0.9647509578544061,
+      "model": "KNN"
+    },
+    {
+      "accuracy": 0.843956043956044,
+      "precision": 0.7867001254705144,
+      "recall": 0.935820895522388,
+      "f1": 0.8548057259713702,
+      "roc_auc": 0.8611338988510684,
+      "confident_coverage": 0.5340659340659341,
+      "confident_accuracy": 0.877914951989026,
+      "model": "Isolation Forest"
+    }
+  ]
+}

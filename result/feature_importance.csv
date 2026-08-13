@@ -1,0 +1,89 @@
+feature,importance,model
+statuses_count,0.09838355494537933,Random Forest
+followers_count,0.1128116392919707,Random Forest
+friends_count,0.010338363427470134,Random Forest
+favourites_count,0.18409187702406604,Random Forest
+listed_count,0.036848109054592855,Random Forest
+default_profile,0.018285006782245334,Random Forest
+default_profile_image,0.00023542501992952736,Random Forest
+geo_enabled,0.01582502959669974,Random Forest
+profile_use_background_image,0.0010632731243681492,Random Forest
+profile_background_tile,0.0053607532119004965,Random Forest
+protected,3.3445973676799542e-18,Random Forest
+verified,2.047839264559353e-10,Random Forest
+has_url,0.0022659010875108227,Random Forest
+has_description,0.0011480241103785046,Random Forest
+has_location,0.0005452111514722675,Random Forest
+name_length,0.0033514738388535827,Random Forest
+screen_name_length,0.000992917496470412,Random Forest
+description_length,0.0025102438571276285,Random Forest
+followers_friends_ratio,0.21086383749731194,Random Forest
+friends_followers_ratio,0.17173454564097276,Random Forest
+favourites_statuses_ratio,0.09187809472267976,Random Forest
+listed_followers_ratio,0.03146671891381615,Random Forest
+statuses_count,0.006231999024748802,XGBoost
+followers_count,0.00591131579130888,XGBoost
+friends_count,0.009305327199399471,XGBoost
+favourites_count,0.03527674451470375,XGBoost
+listed_count,0.008294221013784409,XGBoost
+default_profile,0.002108370652422309,XGBoost
+default_profile_image,0.0017890267772600055,XGBoost
+geo_enabled,0.003559049218893051,XGBoost
+profile_use_background_image,0.0,XGBoost
+profile_background_tile,0.004845478571951389,XGBoost
+protected,0.0,XGBoost
+verified,0.0,XGBoost
+has_url,0.0028440130408853292,XGBoost
+has_description,0.004216570407152176,XGBoost
+has_location,0.0024087270721793175,XGBoost
+name_length,0.002671611262485385,XGBoost
+screen_name_length,0.0029147376772016287,XGBoost
+description_length,0.0030454634688794613,XGBoost
+followers_friends_ratio,0.7838488221168518,XGBoost
+friends_followers_ratio,0.11019371449947357,XGBoost
+favourites_statuses_ratio,0.006025548093020916,XGBoost
+listed_followers_ratio,0.004509229212999344,XGBoost
+statuses_count,770.0,LightGBM
+followers_count,449.0,LightGBM
+friends_count,829.0,LightGBM
+favourites_count,732.0,LightGBM
+listed_count,106.0,LightGBM
+default_profile,8.0,LightGBM
+default_profile_image,0.0,LightGBM
+geo_enabled,48.0,LightGBM
+profile_use_background_image,11.0,LightGBM
+profile_background_tile,58.0,LightGBM
+protected,0.0,LightGBM
+verified,0.0,LightGBM
+has_url,11.0,LightGBM
+has_description,25.0,LightGBM
+has_location,64.0,LightGBM
+name_length,382.0,LightGBM
+screen_name_length,140.0,LightGBM
+description_length,279.0,LightGBM
+followers_friends_ratio,541.0,LightGBM
+friends_followers_ratio,537.0,LightGBM
+favourites_statuses_ratio,570.0,LightGBM
+listed_followers_ratio,277.0,LightGBM
+statuses_count,0.002911405395195328,Gradient Boosting
+followers_count,0.0018874078754011307,Gradient Boosting
+friends_count,0.008698636428149501,Gradient Boosting
+favourites_count,0.02168860914967349,Gradient Boosting
+listed_count,3.832786712363217e-05,Gradient Boosting
+default_profile,5.4019707323592694e-05,Gradient Boosting
+default_profile_image,0.0009153265195154043,Gradient Boosting
+geo_enabled,6.932174888263632e-05,Gradient Boosting
+profile_use_background_image,1.6905370120241264e-05,Gradient Boosting
+profile_background_tile,0.00025947547564809443,Gradient Boosting
+protected,0.0,Gradient Boosting
+verified,0.0,Gradient Boosting
+has_url,0.0,Gradient Boosting
+has_description,3.181487284057196e-05,Gradient Boosting
+has_location,1.5104782161492908e-06,Gradient Boosting
+name_length,0.0003354746684678751,Gradient Boosting
+screen_name_length,0.00017591706551340198,Gradient Boosting
+description_length,2.296561523762378e-05,Gradient Boosting
+followers_friends_ratio,0.9109215226915458,Gradient Boosting
+friends_followers_ratio,0.04708707415656752,Gradient Boosting
+favourites_statuses_ratio,0.004418460668558947,Gradient Boosting
+listed_followers_ratio,0.0004658242460190922,Gradient Boosting

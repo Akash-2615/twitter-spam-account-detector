@@ -1,0 +1,34 @@
+Twitter Spam / Fake Profile — EDA Summary
+==================================================
+Total accounts: 6825
+Features used: 22
+Class counts: {'Genuine': 3474, 'Spam': 3351}
+
+Feature list:
+  - statuses_count
+  - followers_count
+  - friends_count
+  - favourites_count
+  - listed_count
+  - default_profile
+  - default_profile_image
+  - geo_enabled
+  - profile_use_background_image
+  - profile_background_tile
+  - protected
+  - verified
+  - has_url
+  - has_description
+  - has_location
+  - name_length
+  - screen_name_length
+  - description_length
+  - followers_friends_ratio
+  - friends_followers_ratio
+  - favourites_statuses_ratio
+  - listed_followers_ratio
+
+Notes:
+  - Label 0 = Genuine (users.csv)
+  - Label 1 = Spam / Fake (fusers.csv)
+  - Dataset: LeadingIndiaAI Detecting Fake Profiles on Social Media
