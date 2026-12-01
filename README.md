@@ -1,195 +1,73 @@
-# Twitter Spam Account Detector
+# Spam Account Detector
 
-**Repository name:** `twitter-spam-account-detector`
+A machine-learning project that classifies Twitter/X profiles as **Genuine** or **Spam** using profile metadata and engineered account features. It does not analyse tweet text.
 
-Classify Twitter / X profiles as **Genuine** or **Spam** using profile metadata and engineered features (not tweet text). Includes offline training, a React live dashboard with Twitter API lookups, and a legacy Streamlit UI.
-
-Dataset source: LeadingIndiaAI — Detecting Fake Profiles on Social Media.
-
----
+The project includes a trained-model pipeline, exploratory analysis, a FastAPI backend, and a React dashboard. A Streamlit interface is also available in `app.py`.
 
 ## Features
 
-- **22 engineered profile features** (counts, flags, text presence, ratios)
-- **8 classifiers** compared (LightGBM is typically best by F1)
-- **70% confidence gate** for reliable vs uncertain calls
-- **SHAP** explainability for feature influence
-- **React + FastAPI** dashboard with:
-  - Feature analysis & model comparison
-  - Manual / sample prediction
-  - Live `@handle` lookup via Twitter API v2
-  - Real-time watchlist monitor (batched refresh)
-- **Streamlit** app retained for the original workflow (`app.py`)
+- Classifies accounts using 22 activity, profile, text-presence, and ratio features.
+- Compares eight classifiers, including Logistic Regression, Random Forest, XGBoost, and LightGBM.
+- Provides EDA, model-comparison, feature-importance, and SHAP explainability outputs.
+- Supports manual profile entry and optional live Twitter/X profile lookups.
+- Includes a monitor/watchlist service in the API dashboard.
 
----
+## Project structure
 
-## Quick start
-
-### 1. Python setup
-
-```bash
-cd twitter-spam-account-detector
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+```text
+data/       Genuine (`users.csv`) and spam (`fusers.csv`) account datasets
+src/        Data preparation, EDA, and model-training modules
+models/     Saved fitted model artifacts
+result/     EDA, comparison, and explainability outputs
+api/        FastAPI backend and Twitter/X integration
+frontend/   React + Vite dashboard
 ```
 
-### 2. Train models (if needed)
+## Run the dashboard
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js 18+
+
+Install the Python dependencies:
 
 ```bash
-python3 train_pipeline.py
+python3 -m pip install -r requirements.txt
 ```
 
-Produces `models/*.joblib` and charts under `result/`.
-
-### 3. Configure Twitter API (for live lookup / monitor)
-
-```bash
-cp .env.example .env
-# Edit .env and set TWITTER_BEARER_TOKEN from https://developer.x.com/
-```
-
-Optional tuning in `.env`:
-
-| Variable | Default | Meaning |
-|----------|---------|---------|
-| `MONITOR_POLL_SECONDS` | `15` | Watchlist refresh interval |
-| `MONITOR_MAX_ACCOUNTS` | `25` | Max handles on the watchlist |
-| `TWITTER_HTTP_TIMEOUT` | `10` | HTTP timeout (seconds) |
-
-> Live calls need a valid bearer token **and** available X API credits. A `402 credits depleted` response means the project plan needs credits, not a code bug.
-
-### 4. Run the React dashboard (recommended)
+Start the FastAPI backend and React dashboard together:
 
 ```bash
 ./run_dashboard.sh
 ```
 
-Or manually:
+Then open:
+
+- Dashboard: `http://127.0.0.1:5173`
+- API documentation: `http://127.0.0.1:8000/docs`
+
+On first run, the script creates `.env` from `.env.example` and installs frontend dependencies. Live Twitter/X lookups require a valid `TWITTER_BEARER_TOKEN` in `.env`; manual predictions work without it.
+
+## Train the models
+
+The repository already includes trained artifacts. To regenerate EDA, train the models, and refresh saved results:
 
 ```bash
-# Terminal 1 — API
-python3 -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
-
-# Terminal 2 — UI
-cd frontend && npm install && npm run dev
+python3 train_pipeline.py
 ```
 
-- Dashboard: http://127.0.0.1:5173  
-- API docs: http://127.0.0.1:8000/docs  
+## Streamlit interface
 
-### 5. Optional: Streamlit UI
+To use the standalone Streamlit UI instead:
 
 ```bash
 streamlit run app.py
 ```
 
----
+## Data and labels
 
-## Project structure
+- `data/users.csv` — genuine accounts, label `0`
+- `data/fusers.csv` — spam/fake accounts, label `1`
 
-```
-twitter-spam-account-detector/
-├── api/                      # FastAPI backend (Twitter + predict + monitor)
-├── frontend/                 # React + Vite dashboard
-├── src/                      # data_prep, EDA, train_models
-├── data/
-│   ├── users.csv             # Genuine profiles
-│   └── fusers.csv            # Spam / fake profiles
-├── models/                   # Trained .joblib artifacts
-├── result/                   # EDA, metrics, SHAP plots
-├── train_pipeline.py         # One-shot train + EDA + SHAP
-├── app.py                    # Legacy Streamlit UI
-├── run_dashboard.sh          # Start API + React together
-├── requirements.txt
-├── .env.example
-└── PROJECT_NOTES_A_TO_Z.txt  # Extended design notes
-```
-
----
-
-## Dataset
-
-| Set | File | Approx. size |
-|-----|------|--------------|
-| Genuine | `data/users.csv` | ~3,474 |
-| Spam | `data/fusers.csv` | ~3,351 |
-| **Total** | combined | **~6,825** |
-
-Labels: `0 = Genuine`, `1 = Spam`.
-
----
-
-## Feature engineering
-
-Built in `src/data_prep.py` → `engineer_features()`:
-
-1. **Activity counts** — statuses, followers, friends, favourites, listed  
-2. **Profile flags** — default profile/avatar, geo, verified, protected, …  
-3. **Presence / lengths** — has_url, has_description, has_location, name lengths  
-4. **Ratios** — e.g. `followers_friends_ratio`, `friends_followers_ratio`
-
-Live Twitter profiles are mapped from API v2 `public_metrics` + profile fields into the same raw columns, then engineered with the **same** function before classification.
-
----
-
-## Models & metrics
-
-Eight models are trained with a stratified 80/20 split. Ranking uses **F1**. Typical best model: **LightGBM** (~99% accuracy / F1 on the held-out test set — see `result/classifier_comparison.csv`).
-
-Decision rule:
-
-- Spam if `P(Spam) ≥ 0.5`
-- Confidence = `max(P(Genuine), P(Spam))`
-- Mark **uncertain** if confidence &lt; 0.70
-
----
-
-## Live Twitter pipeline
-
-```
-@username
-  → Twitter API v2 user lookup (or batch /users/by for watchlist)
-  → map to raw profile fields
-  → engineer_features()
-  → best classifier.predict_proba
-  → Genuine / Spam + confidence
-```
-
-Monitor mode batches handles in one API call and uses a fast best-model path (no SHAP) for speed.
-
----
-
-## API endpoints (summary)
-
-| Method | Path | Purpose |
-|--------|------|---------|
-| GET | `/api/health` | Models + Twitter token status |
-| GET | `/api/overview` | Dashboard home payload |
-| POST | `/api/predict/manual` | Classify manual profile fields |
-| POST | `/api/twitter/lookup` | Live fetch + classify one handle |
-| GET/POST/DELETE | `/api/monitor*` | Watchlist status / add / remove / refresh |
-
----
-
-## Design choices
-
-- Profile metadata only — fast, no tweet NLP  
-- Ratio features catch follow-spam behaviour  
-- Multiple model families for fair comparison  
-- Confidence gate reduces overconfident UI mistakes  
-- React dashboard for interactive monitoring; Streamlit kept for offline demos  
-
----
-
-## Security
-
-- Never commit `.env` (already gitignored)
-- Do not share your bearer token
-- Rotate the token if it was pasted into chat or screenshots
-
----
-
-## License / academic use
-
-Built for coursework / research-style evaluation on the public LeadingIndiaAI-style fake-profile dataset. Respect X / Twitter API terms when using live lookups.
+Features include activity counts, account settings, profile completeness, and ratios such as followers-to-friends. See `PROJECT_NOTES_A_TO_Z.txt` for the full methodology and feature definitions.
